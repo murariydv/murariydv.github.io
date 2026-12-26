@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal website of Sant Dayal Yadav, agriculture student at IAAS Paklihawa Campus.">
+    <title>Contact Us | Sant Dayal Yadav</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">SDY<span>.</span></a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNavigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="navigation" id="mainNavigation">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Me</a></li>
+                    <li><a href="team.html" class="nav-link">Team</a></li>
+                    <li><a href="activities.html" class="nav-link">Activities</a></li>
+                    <li class="dropdown">
+                        <button class="dropdown-toggle" id="resourcesToggle" aria-expanded="false" aria-controls="resourcesMenu">
+                            Resources <span class="dropdown-arrow">⌄</span>
+                        </button>
+                        <ul class="dropdown-menu" id="resourcesMenu">
+                            <li><a href="resources/notice-board.html">Notice Board</a></li>
+                            <li><a href="resources/gallery.html">Gallery</a></li>
+                            <li><a href="resources/downloads.html">Downloads</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="contact.html" class="nav-link contact-link active">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="about-hero">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Send me a message</p>
+            </div>
+        </section>
+        <section class="about-education section-padding">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="education-card">
+                        <h3>Contact details</h3>
+                        <p>Email: <a href="mailto:YOUR-EMAIL@gmail.com">YOUR-EMAIL@gmail.com</a></p>
+                        <p>Phone: <a href="tel:+9779800871361">+977 9800871361</a></p>
+                        <p>IAAS, Paklihawa Campus</p>
+                    </div>
+                    <form class="education-card" id="contactForm">
+                        <label>Name <input name="name" required></label>
+                        <label>Email <input type="email" name="email" required></label>
+                        <label>Message <textarea name="message" rows="5" required></textarea></label>
+                        <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <button class="btn btn-primary" type="submit">Send message</button>
+                        <p id="formStatus" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>Sant Dayal Yadav</h3>
+                <p>Agriculture student at IAAS, Paklihawa Campus.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="about.html">About Me</a>
+                <a href="activities.html">Activities</a>
+                <a href="#resourcesToggle" id="footerResources">Resources</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div>
+                <h4>Connect with me</h4>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/YOUR-USERNAME" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/YOUR-USERNAME" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="mailto:YOUR-EMAIL@gmail.com" aria-label="Gmail"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+                <a href="tel:+9779800871361">+977 9800871361</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 Sant Dayal Yadav. All Rights Reserved.</p>
+            <p>Maintained by <a href="https://www.facebook.com/YOUR-USERNAME" target="_blank" rel="noopener"><strong>Murari Yadav</strong></a></p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Footer "Resources": go to the menu and open the dropdown
+        document.getElementById("footerResources").addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (window.innerWidth <= 900) {
+                navigation.classList.add("open");
+                menuToggle.classList.add("active");
+                menuToggle.setAttribute("aria-expanded", "true");
+            }
+
+            resourcesDropdown.classList.add("open");
+            resourcesToggle.setAttribute("aria-expanded", "true");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            resourcesToggle.focus({ preventScroll: true });
+        });
+    </script>
+    <script>
+        const SCRIPT_URL = ""; // paste your Apps Script web app URL here
+        const MY_EMAIL = "YOUR-EMAIL@gmail.com";
+        const form = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const data = new URLSearchParams(new FormData(form));
+
+            if (!SCRIPT_URL) {
+                // Until the script is set up, open the visitor's email app
+                const body = data.get("message") + "\n\nFrom: " + data.get("name") + " (" + data.get("email") + ")";
+                location.href = "mailto:" + MY_EMAIL + "?subject=Website message&body=" + encodeURIComponent(body);
+                return;
+            }
+
+            formStatus.textContent = "Sending...";
+            try {
+                const response = await fetch(SCRIPT_URL, { method: "POST", body: data });
+                const result = await response.json();
+                if (!result.ok) throw new Error();
+                form.reset();
+                formStatus.textContent = "Message sent. Thank you!";
+            } catch (error) {
+                formStatus.textContent = "Message was not sent. Please email me instead.";
+            }
+        });
+    </script>
+</body>
+</html>
